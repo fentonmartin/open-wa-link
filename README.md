@@ -4,11 +4,11 @@
 [![CI](https://github.com/fentonmartin/open-wa-link/actions/workflows/test.yml/badge.svg)](https://github.com/fentonmartin/open-wa-link/actions/workflows/test.yml)
 ![Node](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-[![Live](https://img.shields.io/badge/live-tools.fen.my.id-111111)](https://tools.fen.my.id/wa-link)
+[![Live](https://img.shields.io/badge/live-lab.fen.my.id-111111)](https://lab.fen.my.id/wa-link)
 
 Create a WhatsApp link (`wa.me`) with an optional pre-filled message. Share it anywhere: a bio, a poster, an email, or a chat.
 
-**Live:** https://tools.fen.my.id/wa-link
+**Live:** https://lab.fen.my.id/wa-link
 
 Part of **open-\*** — a collection of free, open source tools by Fenton Martin. Use, modify, and share them under the [MIT License](LICENSE).
 
