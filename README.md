@@ -1,7 +1,7 @@
 # WA Link
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-111111.svg)](LICENSE)
-[![CI](https://github.com/fentonmartin/hub-wa-link/actions/workflows/test.yml/badge.svg)](https://github.com/fentonmartin/hub-wa-link/actions/workflows/test.yml)
+[![CI](https://github.com/fentonmartin/open-wa-link/actions/workflows/test.yml/badge.svg)](https://github.com/fentonmartin/open-wa-link/actions/workflows/test.yml)
 ![Node](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 [![Live](https://img.shields.io/badge/live-tools.fen.my.id-111111)](https://tools.fen.my.id/wa-link)
@@ -9,6 +9,8 @@
 Create a WhatsApp link (`wa.me`) with an optional pre-filled message. Share it anywhere: a bio, a poster, an email, or a chat.
 
 **Live:** https://tools.fen.my.id/wa-link
+
+Part of **open-\*** — a collection of free, open source tools by Fenton Martin. Use, modify, and share them under the [MIT License](LICENSE).
 
 > Nothing you type leaves your browser. The tool makes no network requests while it builds the link.
 
@@ -24,8 +26,8 @@ Create a WhatsApp link (`wa.me`) with an optional pre-filled message. Share it a
 No installation is needed to use the tool. To run it on your machine:
 
 ```bash
-git clone https://github.com/fentonmartin/hub-wa-link.git
-cd hub-wa-link
+git clone https://github.com/fentonmartin/open-wa-link.git
+cd open-wa-link
 npm run serve
 ```
 

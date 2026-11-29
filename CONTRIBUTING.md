@@ -13,8 +13,8 @@ Thank you for helping improve this project. Contributions of all sizes are welco
 ## Getting started
 
 ```
-git clone https://github.com/fentonmartin/hub-wa-link.git
-cd hub-wa-link
+git clone https://github.com/fentonmartin/open-wa-link.git
+cd open-wa-link
 npm test
 npm run serve   # then open http://localhost:8080
 ```
