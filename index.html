@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WA Link · Fenton Martin</title>
+  <meta name="description" content="Create a WhatsApp link with a pre-filled message. Runs in your browser; nothing is sent to a server.">
+  <link rel="canonical" href="https://tools.fen.my.id/wa-link">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>WA Link</h1>
+      <p class="sub">Create a WhatsApp link with a pre-filled message.</p>
+    </header>
+
+    <form id="wa-form" class="panel" novalidate>
+      <label for="number">Phone number</label>
+      <input id="number" name="number" type="tel" inputmode="tel" autocomplete="off"
+             placeholder="e.g. 0812 3456 7890 or +62 812 3456 7890" required>
+
+      <label for="message">Pre-filled message <span class="muted">(optional)</span></label>
+      <textarea id="message" name="message" rows="4" placeholder="Hello, I would like to ask about..."></textarea>
+      <p class="counter" id="counter"></p>
+
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="btn primary" type="submit">Create link</button>
+    </form>
+
+    <section class="panel result" id="result" hidden>
+      <label for="link-out">Your link</label>
+      <input id="link-out" class="link-out" type="text" readonly>
+      <div class="row">
+        <button class="btn" id="copy-btn" type="button">Copy link</button>
+        <a class="btn primary" id="open-btn" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Runs in your browser. Nothing you type is sent to a server.</p>
+      <p><a href="https://tools.fen.my.id/wa-link">Full version</a> · <a href="https://github.com/fentonmartin/hub-wa-link">Source</a> · <a href="https://tools.fen.my.id">All tools</a></p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

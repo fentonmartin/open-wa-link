@@ -1,0 +1,17 @@
+{
+  "name": "hub-wa-link",
+  "version": "1.0.0",
+  "description": "WA Link: create a WhatsApp link with a pre-filled message. Runs in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "test": "node --test test/",
+    "serve": "python -m http.server 8080"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fentonmartin/hub-wa-link"
+  },
+  "author": "Fenton Martin"
+}
