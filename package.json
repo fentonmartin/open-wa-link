@@ -6,7 +6,7 @@
   "license": "MIT",
   "private": false,
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "serve": "python -m http.server 8080"
   },
   "repository": {
