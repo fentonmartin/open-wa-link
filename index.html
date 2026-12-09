@@ -1,47 +1,253 @@
 <!doctype html>
-<html lang="en">
+<html lang="id" class="dark" data-title-id="WA Link: Tautan WhatsApp Tanpa Server" data-title-en="WA Link: WhatsApp Links Without a Server">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WA Link · Fenton Martin</title>
-  <meta name="description" content="Create a WhatsApp link with a pre-filled message. Runs in your browser; nothing is sent to a server.">
-  <link rel="canonical" href="https://lab.fen.my.id/wa-link">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- No network access from this page at all. Only same-origin files are allowed. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>WA Link</title>
+<meta name="description" content="Buat tautan WhatsApp sendiri. Nomor dan pesan tersimpan di perangkat Anda, tanpa dikirim ke server.">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/jpeg" href="avatar.jpg" />
+<link rel="apple-touch-icon" href="avatar.jpg" />
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/pre.js"></script>
+<script src="assets/site.js" defer></script>
+<script type="module" src="app.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <main class="wrap">
-    <header class="top">
-      <h1>WA Link</h1>
-      <p class="sub">Create a WhatsApp link with a pre-filled message.</p>
-    </header>
-
-    <form id="wa-form" class="panel" novalidate>
-      <label for="number">Phone number</label>
-      <input id="number" name="number" type="tel" inputmode="tel" autocomplete="off"
-             placeholder="e.g. 0812 3456 7890 or +62 812 3456 7890" required>
-
-      <label for="message">Pre-filled message <span class="muted">(optional)</span></label>
-      <textarea id="message" name="message" rows="4" placeholder="Hello, I would like to ask about..."></textarea>
-      <p class="counter" id="counter"></p>
-
-      <p class="error" id="error" role="alert" hidden></p>
-      <button class="btn primary" type="submit">Create link</button>
-    </form>
-
-    <section class="panel result" id="result" hidden>
-      <label for="link-out">Your link</label>
-      <input id="link-out" class="link-out" type="text" readonly>
-      <div class="row">
-        <button class="btn" id="copy-btn" type="button">Copy link</button>
-        <a class="btn primary" id="open-btn" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+<div class="shell-backdrop" aria-hidden="true"></div>
+<div class="shell-stage"><div class="glass-page">
+<a href="#tool" class="skip-link" data-id="Lewati ke alat" data-en="Skip to the tool">Lewati ke alat</a>
+<nav aria-label="Navigasi utama" data-aria-id="Navigasi utama" data-aria-en="Main navigation">
+  <div class="wrap nav-in">
+    <a href="https://lab.fen.my.id/" class="brand"><span class="wordmark">Labs</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="#features" data-id="Fitur" data-en="Features">Fitur</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="controls">
+      <div class="ctrl" role="group" aria-label="Language">
+        <button id="id-btn" class="active" aria-pressed="true" type="button">ID</button>
+        <button id="en-btn" aria-pressed="false" type="button">EN</button>
       </div>
-    </section>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
 
-    <footer class="foot">
-      <p>Runs in your browser. Nothing you type is sent to a server.</p>
-      <p><a href="https://lab.fen.my.id/wa-link">Full version</a> · <a href="https://github.com/fentonmartin/open-wa-link">Source</a> · <a href="https://lab.fen.my.id">All labs</a></p>
-    </footer>
-  </main>
-  <script type="module" src="app.js"></script>
+<main id="main-content">
+<section class="tool-hero"><div class="wrap"><h1>WA Link</h1></div></section>
+<section id="tool" class="wrap tool" aria-label="WA Link tool">
+  <!-- Disclaimer gate: the app stays locked until the owner accepts it. -->
+  <section id="gate" class="panel gate" hidden>
+    <div class="ph"><span class="ph-t" data-id="Sebelum mulai" data-en="Before you start">Sebelum mulai</span><span class="tag">Disclaimer</span></div>
+    <div class="pb">
+    <div class="disclaimer" tabindex="0">
+      <p><strong>Disclaimer.</strong> <span data-id="Aplikasi ini disediakan apa adanya (as is), tanpa jaminan apa pun." data-en="This app is provided as is, without any warranty.">Aplikasi ini disediakan apa adanya (as is), tanpa jaminan apa pun.</span></p>
+      <ul>
+        <li data-id="Kami tidak menanggung akibat dari penggunaan aplikasi, termasuk tautan yang salah, pesan yang terkirim ke pihak yang keliru, kehilangan data, atau kerugian bisnis." data-en="We are not responsible for the consequences of using the app, including wrong links, messages sent to the wrong party, data loss or business loss.">Kami tidak menanggung akibat dari penggunaan aplikasi, termasuk tautan yang salah, pesan yang terkirim ke pihak yang keliru, kehilangan data, atau kerugian bisnis.</li>
+        <li data-id="Anda bertanggung jawab atas nomor, isi pesan, dan tautan yang Anda bagikan." data-en="You are responsible for the number, message text and links you share.">Anda bertanggung jawab atas nomor, isi pesan, dan tautan yang Anda bagikan.</li>
+        <li data-id="Kami menjamin bahwa aplikasi ini tidak mengirim data apa pun ke server kami. Halaman ini tidak memuat skrip pihak ketiga dan dibatasi oleh Content Security Policy yang menolak semua koneksi jaringan. Anda dapat memeriksanya di kode sumber." data-en="We guarantee that this app sends no data to our server. The page loads no third-party scripts and is restricted by a Content Security Policy that refuses all network connections. You can verify this in the source code.">Kami menjamin bahwa aplikasi ini tidak mengirim data apa pun ke server kami. Halaman ini tidak memuat skrip pihak ketiga dan dibatasi oleh Content Security Policy yang menolak semua koneksi jaringan. Anda dapat memeriksanya di kode sumber.</li>
+        <li data-id="Penyedia hosting dapat mencatat permintaan halaman (alamat IP dan waktu akses) seperti pada situs statis lainnya. Itu bukan data yang diisi di aplikasi ini." data-en="The hosting provider may log page requests (IP address and access time) like any static site. That is not data entered in this app.">Penyedia hosting dapat mencatat permintaan halaman (alamat IP dan waktu akses) seperti pada situs statis lainnya. Itu bukan data yang diisi di aplikasi ini.</li>
+        <li data-id="Cadangan yang Anda unduh berisi nomor Anda dalam bentuk teks. Simpan dan bagikan dengan hati-hati." data-en="The backup you download contains your number as plain text. Store and share it carefully.">Cadangan yang Anda unduh berisi nomor Anda dalam bentuk teks. Simpan dan bagikan dengan hati-hati.</li>
+        <li data-id="Data hanya ada di browser ini. Menghapus data browser atau cache akan menghapus data Anda kecuali sudah diunduh sebagai cadangan." data-en="Data exists only in this browser. Clearing browser data or cache deletes it unless you have downloaded a backup.">Data hanya ada di browser ini. Menghapus data browser atau cache akan menghapus data Anda kecuali sudah diunduh sebagai cadangan.</li>
+      </ul>
+    </div>
+    <label class="check"><input type="checkbox" id="ack"> <span data-id="Saya sudah membaca dan menyetujui disclaimer ini." data-en="I have read and agree to this disclaimer.">Saya sudah membaca dan menyetujui disclaimer ini.</span></label>
+    <button id="ackBtn" class="btn btn-primary" type="button" disabled data-id="Lanjut" data-en="Continue">Lanjut</button>
+    </div>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <div class="col">
+      <section class="panel">
+        <div class="ph"><span class="ph-t"><span class="step">1</span><span data-id="Nomor WhatsApp" data-en="WhatsApp number">Nomor WhatsApp</span></span><span id="badge1" class="badge" hidden></span></div>
+        <div class="pb">
+          <form id="numberForm" class="fld">
+            <label for="number" data-id="Nomor tujuan chat" data-en="Number that receives chats">Nomor tujuan chat</label>
+            <div class="inline">
+              <input id="number" type="tel" inputmode="numeric" autocomplete="off" data-ph-id="0812… atau 62812…" data-ph-en="0812… or 62812…" placeholder="0812… atau 62812…">
+              <button class="btn btn-primary" type="submit" data-id="Simpan" data-en="Save">Simpan</button>
+            </div>
+          </form>
+          <p class="note" data-id="Diubah otomatis ke format 62. Nomor hanya disimpan di perangkat ini." data-en="Converted to the 62 format automatically. Stored only on this device.">Diubah otomatis ke format 62. Nomor hanya disimpan di perangkat ini.</p>
+          <p id="numberStatus" class="status" role="status"></p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="ph"><span class="ph-t"><span class="step">2</span><span data-id="Pesan pembuka" data-en="Opening message">Pesan pembuka</span></span><span id="badge2" class="badge" hidden></span></div>
+        <div class="pb">
+          <form id="msgForm" class="pb-form">
+            <div class="fld">
+              <label for="msgText" data-id="Isi pesan" data-en="Message text">Isi pesan</label>
+              <textarea id="msgText" rows="3" maxlength="273" data-ph-id="Contoh: Halo, saya tertarik dengan layanan Anda." data-ph-en="Example: Hello, I am interested in your service." placeholder="Contoh: Halo, saya tertarik dengan layanan Anda."></textarea>
+              <span class="meta"><span data-id="Format: *tebal* _miring_ ~coret~" data-en="Format: *bold* _italic_ ~strike~">Format: *tebal* _miring_ ~coret~</span><span id="count">0 / 273</span></span>
+            </div>
+            <div class="fld">
+              <label for="msgLabel" data-id="Nama pesan (opsional)" data-en="Message name (optional)">Nama pesan (opsional)</label>
+              <input id="msgLabel" type="text" maxlength="80" data-ph-id="Contoh: Poster, Instagram" data-ph-en="Example: Poster, Instagram" placeholder="Contoh: Poster, Instagram">
+              <span class="meta" data-id="Hanya untuk Anda, tidak ikut terkirim ke WhatsApp." data-en="Only for you, not sent to WhatsApp.">Hanya untuk Anda, tidak ikut terkirim ke WhatsApp.</span>
+            </div>
+            <div class="actions">
+              <button id="msgCancel" class="btn btn-ghost" type="button" hidden data-id="Batal" data-en="Cancel">Batal</button>
+              <button id="msgSubmit" class="btn btn-primary" type="submit" data-id="Tambah Pesan" data-en="Add Message">Tambah Pesan</button>
+            </div>
+          </form>
+          <p id="msgStatus" class="status" role="status"></p>
+          <div class="saved">
+            <p class="lbl" data-id="Pesan tersimpan" data-en="Saved messages">Pesan tersimpan</p>
+            <ul id="msgList" class="list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel">
+        <div class="ph"><span class="ph-t"><span class="step">3</span><span data-id="Buat tautan" data-en="Build the link">Buat tautan</span></span></div>
+        <div class="pb">
+          <p id="genHint" class="note" role="status"></p>
+          <div class="grid2">
+            <div class="fld">
+              <label for="pick" data-id="Pesan" data-en="Message">Pesan</label>
+              <select id="pick"></select>
+            </div>
+            <div class="fld tag">
+              <label for="src" data-id="Tag sumber (opsional)" data-en="Source tag (optional)">Tag sumber (opsional)</label>
+              <select id="src">
+                <option value="" data-id="Tanpa tag" data-en="No tag">Tanpa tag</option>
+                <option value="ig">ig</option>
+                <option value="tiktok">tiktok</option>
+                <option value="poster">poster</option>
+                <option value="bio">bio</option>
+                <option value="qr">qr</option>
+                <option value="email">email</option>
+                <option value="web">web</option>
+              </select>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="gen" class="btn btn-primary" type="button" data-id="Buat Tautan" data-en="Build Link">Buat Tautan</button>
+          </div>
+          <p id="genStatus" class="status" role="status"></p>
+          <div id="out" class="out" hidden>
+            <div id="preview" hidden></div>
+            <code id="link" class="link"></code>
+            <div class="actions">
+              <button id="copy" class="btn btn-primary" type="button" data-id="Salin Tautan" data-en="Copy Link">Salin Tautan</button>
+              <a id="open" class="btn btn-ghost" href="#" target="_blank" rel="noopener" data-id="Buka di WhatsApp" data-en="Open in WhatsApp">Buka di WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="ph"><span class="ph-t"><span class="step">4</span><span data-id="Cadangan" data-en="Backup">Cadangan</span></span><span class="tag" data-id="Gunakan pada perangkat lain" data-en="Use on another device">Gunakan pada perangkat lain</span></div>
+        <div class="pb">
+          <p class="note" data-id="Data hanya ada di browser ini. Export untuk membukanya di perangkat lain." data-en="Data lives only in this browser. Export it to open it on another device.">Data hanya ada di browser ini. Export untuk membukanya di perangkat lain.</p>
+          <div class="actions">
+            <button id="export" class="btn btn-primary" type="button" data-id="Export Data" data-en="Export Data">Export Data</button>
+            <button id="import-btn" class="btn btn-ghost" type="button" data-id="Import Data" data-en="Import Data">Import Data</button>
+          </div>
+          <div class="actions between">
+            <p class="consent"><a href="#" id="disclaimer-link" data-id="Lihat Disclaimer" data-en="View Disclaimer">Lihat Disclaimer</a></p>
+            <button id="wipe" class="btn" type="button" data-id="Hapus Data" data-en="Delete Data">Hapus Data</button>
+          </div>
+          <input id="import" class="sr-input" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+          <p id="backupStatus" class="status" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="sec">
+  <div class="wrap">
+    <span class="eyebrow" data-id="Fitur" data-en="Features">Fitur</span>
+    <h2 class="sec-h" data-id="Sederhana, privat, siap dipakai." data-en="Simple, private, ready to use.">Sederhana, privat, siap dipakai.</h2>
+    <div class="cards">
+      <article class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3 data-id="Data di perangkat Anda" data-en="Data on your device">Data di perangkat Anda</h3>
+        <p data-id="Nomor dan pesan hanya disimpan di browser ini. Halaman tidak mengirim apa pun ke server." data-en="Your number and messages are stored only in this browser. The page sends nothing to a server.">Nomor dan pesan hanya disimpan di browser ini. Halaman tidak mengirim apa pun ke server.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></svg>
+        <h3 data-id="Cadangan satu berkas" data-en="One-file backup">Cadangan satu berkas</h3>
+        <p data-id="Export JSON, lalu Import di perangkat lain untuk melanjutkan. Isi berkas diperiksa sebelum dipakai." data-en="Export a JSON file, then Import it on another device to continue. The file is validated before use.">Export JSON, lalu Import di perangkat lain untuk melanjutkan. Isi berkas diperiksa sebelum dipakai.</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        <h3 data-id="Bisa dipasang, bisa offline" data-en="Installable and offline">Bisa dipasang, bisa offline</h3>
+        <p data-id="Pasang dari menu browser. Setelah dibuka sekali, aplikasi tetap bisa dipakai tanpa internet." data-en="Install it from the browser menu. After one visit the app keeps working without internet.">Pasang dari menu browser. Setelah dibuka sekali, aplikasi tetap bisa dipakai tanpa internet.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="sec sec-alt">
+  <div class="wrap narrow">
+    <span class="eyebrow">FAQ</span>
+    <h2 class="sec-h" data-id="Pertanyaan umum" data-en="Common questions">Pertanyaan umum</h2>
+    <div class="faq">
+      <details>
+        <summary data-id="Apa itu WA Link?" data-en="What is WA Link?">Apa itu WA Link?</summary>
+        <p data-id="WA Link adalah alat sederhana yang dirancang untuk pengguna browser (web). Alat ini membuat tautan WhatsApp (wa.me) dengan pesan yang sudah terisi. Anda menyimpan satu nomor tujuan, menyiapkan beberapa pesan, lalu menyalin tautannya atau langsung membukanya di WhatsApp. Tanpa akun, tanpa server, dan bisa dipasang seperti aplikasi." data-en="WA Link is a simple tool designed for browser (web) users. It builds WhatsApp (wa.me) links with the message already filled in. You save one recipient number, prepare a few messages, then copy the link or open it straight in WhatsApp. No account, no server, and it can be installed like an app.">WA Link adalah alat sederhana yang dirancang untuk pengguna browser (web). Alat ini membuat tautan WhatsApp (wa.me) dengan pesan yang sudah terisi. Anda menyimpan satu nomor tujuan, menyiapkan beberapa pesan, lalu menyalin tautannya atau langsung membukanya di WhatsApp. Tanpa akun, tanpa server, dan bisa dipasang seperti aplikasi.</p>
+      </details>
+      <details>
+        <summary data-id="Kenapa alat ini dibuat?" data-en="Why was this tool made?">Kenapa alat ini dibuat?</summary>
+<p data-id="Agar satu tautan cukup untuk memulai chat dengan pesan yang sudah rapi. Penerima tidak perlu mengetik nomor atau menyalin teks. Semuanya berjalan di perangkat Anda, jadi nomor dan pesan tidak pernah dikirim ke server. Alat ini dibuat untuk kebutuhan pribadi dan dibagikan terbuka di <a href=&quot;https://lab.fen.my.id&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>lab.fen.my.id</a>." data-en="So one link is enough to start a chat with a ready message. The recipient does not have to type a number or copy any text. Everything runs on your device, so the number and messages are never sent to a server. It was built for personal use and shared openly at <a href=&quot;https://lab.fen.my.id&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>lab.fen.my.id</a>.">Agar satu tautan cukup untuk memulai chat dengan pesan yang sudah rapi. Penerima tidak perlu mengetik nomor atau menyalin teks. Semuanya berjalan di perangkat Anda, jadi nomor dan pesan tidak pernah dikirim ke server. Alat ini dibuat untuk kebutuhan pribadi dan dibagikan terbuka di <a href="https://lab.fen.my.id" target="_blank" rel="noopener">lab.fen.my.id</a>.</p>
+      </details>
+      <details>
+        <summary data-id="Bagaimana cara kerjanya?" data-en="How does it work?">Bagaimana cara kerjanya?</summary>
+        <p data-id="Seluruh proses berjalan di browser dan tidak ada data yang dikirim ke mana pun. Nomor dan pesan disimpan hanya di penyimpanan browser ini. Saat Anda menekan Buat Tautan, alat menyusun alamat wa.me dari nomor format 62 dan teks pesan yang dikodekan, ditambah tag sumber bila dipakai. Karena tidak ada server, data pindah antar perangkat lewat Export dan Import berkas .json." data-en="Everything runs in the browser and no data is sent anywhere. The number and messages are stored only in this browser's storage. When you press Build Link, the tool forms a wa.me address from the number in the 62 format and the encoded message text, plus the source tag if one is set. Because there is no server, data moves between devices through Export and Import of a .json file.">Seluruh proses berjalan di browser dan tidak ada data yang dikirim ke mana pun. Nomor dan pesan disimpan hanya di penyimpanan browser ini. Saat Anda menekan Buat Tautan, alat menyusun alamat wa.me dari nomor format 62 dan teks pesan yang dikodekan, ditambah tag sumber bila dipakai. Karena tidak ada server, data pindah antar perangkat lewat Export dan Import berkas .json.</p>
+      </details>
+      <details>
+        <summary data-id="Apakah nomor saya dikirim ke server?" data-en="Is my number sent to a server?">Apakah nomor saya dikirim ke server?</summary>
+        <p data-id="Tidak. Nomor dan pesan hanya disimpan di browser Anda. Situs ini tidak punya backend, tidak memakai cookie, dan tidak ada analitik." data-en="No. Your number and messages are kept only in your browser. This site has no backend, uses no cookies and has no analytics.">Tidak. Nomor dan pesan hanya disimpan di browser Anda. Situs ini tidak punya backend, tidak memakai cookie, dan tidak ada analitik.</p>
+      </details>
+      <details>
+        <summary data-id="Bagaimana memakai di perangkat lain?" data-en="How do I use it on another device?">Bagaimana memakai di perangkat lain?</summary>
+        <p data-id="Export di perangkat lama, lalu Import berkas itu di perangkat baru. Data tidak berpindah sendiri karena tidak ada server." data-en="Export on the old device, then Import the file on the new one. Data does not move by itself because there is no server.">Export di perangkat lama, lalu Import berkas itu di perangkat baru. Data tidak berpindah sendiri karena tidak ada server.</p>
+      </details>
+      <details>
+        <summary data-id="Kenapa pesan harus disetujui?" data-en="Why must messages be approved?">Kenapa pesan harus disetujui?</summary>
+        <p data-id="Agar tidak ada pesan yang tersebar tanpa Anda periksa. Menyetujui teks berarti Anda sudah membacanya dan bertanggung jawab atasnya." data-en="So no message goes out unchecked. Approving a text means you have read it and take responsibility for it.">Agar tidak ada pesan yang tersebar tanpa Anda periksa. Menyetujui teks berarti Anda sudah membacanya dan bertanggung jawab atasnya.</p>
+      </details>
+      <details>
+        <summary data-id="Data saya hilang. Apa yang terjadi?" data-en="My data is gone. What happened?">Data saya hilang. Apa yang terjadi?</summary>
+        <p data-id="Menghapus data browser atau cache juga menghapus data aplikasi. Karena itu unduh cadangan secara berkala." data-en="Clearing browser data or cache also clears the app's data. That is why you should download backups regularly.">Menghapus data browser atau cache juga menghapus data aplikasi. Karena itu unduh cadangan secara berkala.</p>
+      </details>
+      <details>
+        <summary data-id="Apakah WA Link open source?" data-en="Is WA Link open source?">Apakah WA Link open source?</summary>
+<p data-id="Ya. Kode WA Link bersifat terbuka (lisensi MIT): siapa pun boleh membaca, memakai, mengubah, dan menyebarkannya, selama lisensi dan atribusinya tetap disertakan. Prinsipnya, pekerjaan yang bisa diperiksa lebih mudah dipercaya, dan alat yang berguna menjadi lebih bermanfaat bila boleh dikembangkan bersama. Karena itu kode inti setiap alat di <a href=&quot;https://lab.fen.my.id&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>lab.fen.my.id</a> diterbitkan terbuka, agar bisa diperiksa siapa saja dan tidak berhenti pada satu orang. Budaya ini yang ingin dijaga: berbagi, bukan mengunci." data-en="Yes. WA Link's code is open (MIT licence): anyone may read, use, change and share it, as long as the licence and attribution stay with it. The principle is that work which can be inspected is easier to trust, and a useful tool goes further when others may build on it. That is why the core code of every tool on <a href=&quot;https://lab.fen.my.id&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>lab.fen.my.id</a> is published openly, so anyone can inspect it and it does not stop with one person. That is the culture we want to keep: sharing, not locking up.">Ya. Kode WA Link bersifat terbuka (lisensi MIT): siapa pun boleh membaca, memakai, mengubah, dan menyebarkannya, selama lisensi dan atribusinya tetap disertakan. Prinsipnya, pekerjaan yang bisa diperiksa lebih mudah dipercaya, dan alat yang berguna menjadi lebih bermanfaat bila boleh dikembangkan bersama. Karena itu kode inti setiap alat di <a href="https://lab.fen.my.id" target="_blank" rel="noopener">lab.fen.my.id</a> diterbitkan terbuka, agar bisa diperiksa siapa saja dan tidak berhenti pada satu orang. Budaya ini yang ingin dijaga: berbagi, bukan mengunci.</p>
+      </details>
+      <details>
+        <summary data-id="Ingin ikut kontribusi?" data-en="Want to contribute?">Ingin ikut kontribusi?</summary>
+        <p data-id="Silakan. Kode inti WA Link terbuka di <a href=&quot;https://github.com/fentonmartin/open-wa-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>open-wa-link</a>, tempat Anda bisa membuka issue atau mengirim pull request. Untuk ide, laporan lain, atau kerja sama, hubungi <a href=&quot;https://fen.my.id&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Fenton Martin</a>." data-en="Please do. WA Link's core code is open at <a href=&quot;https://github.com/fentonmartin/open-wa-link&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>open-wa-link</a>, where you can open an issue or send a pull request. For ideas, other reports or collaboration, contact <a href=&quot;https://fen.my.id&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Fenton Martin</a>.">Silakan. Kode inti WA Link terbuka di <a href="https://github.com/fentonmartin/open-wa-link" target="_blank" rel="noopener">open-wa-link</a>, tempat Anda bisa membuka issue atau mengirim pull request. Untuk ide, laporan lain, atau kerja sama, hubungi <a href="https://fen.my.id" target="_blank" rel="noopener">Fenton Martin</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="oss-foot">
+  <p class="oss-title" data-id="Open source" data-en="Open source">Open source</p>
+  <p><span data-id="Open source under the MIT License. Full source code available to inspect, self-host, and build upon freely." data-en="Open source under the MIT License. Full source code available to inspect, self-host, and build upon freely.">Open source under the MIT License. Full source code available to inspect, self-host, and build upon freely.</span> <a href="https://github.com/fentonmartin/open-wa-link" target="_blank" rel="noopener" data-id="GitHub" data-en="GitHub">GitHub</a></p>
+  <p class="oss-copy">&copy; <a href="https://fen.my.id" target="_blank" rel="noopener">Fenton Martin</a> &middot; v26.0.3</p>
+</footer>
+</div></div>
 </body>
 </html>

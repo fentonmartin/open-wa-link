@@ -1,17 +1,30 @@
 {
   "name": "open-wa-link",
-  "version": "1.0.0",
-  "description": "WA Link: create a WhatsApp link with a pre-filled message. Runs in the browser.",
+  "version": "26.0.3",
+  "description": "WA Link: create a WhatsApp link with a pre-filled message. A simple tool designed for browser (web) users, with no server.",
   "type": "module",
   "license": "MIT",
   "private": false,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test",
     "serve": "python -m http.server 8080"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/fentonmartin/open-wa-link"
+    "url": "git+https://github.com/fentonmartin/open-wa-link.git"
   },
-  "author": "Fenton Martin"
+  "homepage": "https://lab.fen.my.id/wa-link",
+  "author": "Fenton Martin",
+  "keywords": [
+    "whatsapp",
+    "wa.me",
+    "link",
+    "builder",
+    "browser",
+    "pwa",
+    "static"
+  ]
 }

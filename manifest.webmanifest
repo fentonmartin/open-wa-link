@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "WA Link",
+  "short_name": "WA Link",
+  "description": "Buat tautan WhatsApp. Data tersimpan di perangkat, tidak dikirim ke server.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

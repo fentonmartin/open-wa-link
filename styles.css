@@ -1,47 +1,93 @@
-/* Monochrome palette matching the personal card (fentonmartin). */
-:root {
-  --bg: #0b0b0d;
-  --panel: #151518;
-  --ink: #f4f4f5;
-  --muted: #8b8b93;
-  --line: #2a2a30;
-  --danger: #ff6b6b;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-head: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+/* WA Link app styles. Same language as the QR Generator: flat sections, uppercase
+   labels, glass fields, pill buttons (see STYLE.md). Shared chrome: assets/site.css. */
+
+/* layout: one column, steps 1 to 4 in reading order */
+.tool{padding-bottom:8px}
+.app,.gate{display:flex;flex-direction:column;gap:28px;max-width:760px;margin:0 auto}
+.col{display:contents}
+
+/* flat sections, divided by a hairline (like the QR Generator's Gaya & ekspor) */
+.panel+.panel{border-top:1px solid var(--line);padding-top:22px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font:700 16px/1.3 var(--font-brand);color:var(--ink)}
+.ph-t{display:inline-flex;align-items:center;gap:10px}
+.pb{display:flex;flex-direction:column;gap:12px}
+.tag,.badge{font:600 11px/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
+.badge.ok{color:var(--ok)}
+.badge.warn{color:var(--warn)}
+.step{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on-ink);font:700 12px/1 var(--font-body)}
+
+/* hints and status: the quiet text style of the QR Generator */
+.note{font-size:12px;line-height:1.5;color:var(--muted)}
+.note[data-state="ok"]{color:var(--ok)}
+.note[data-state="warn"]{color:var(--warn)}
+.note[data-state="no"]{color:var(--err)}
+.status{font-size:12px;line-height:1.5;color:var(--muted)}
+.status:empty{display:none}
+.status[data-ok="yes"]{color:var(--ok)}
+.status[data-ok="no"]{color:var(--err)}
+.lbl{font:600 11px/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* fields: labels and inputs identical to the QR Generator */
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>label{font:600 11px/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pb-form{display:flex;flex-direction:column;gap:14px}
+/* the tag column is only as wide as its own label */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
+.inline{display:flex;align-items:center;gap:8px}
+.inline input{flex:1 1 auto;min-width:0}
+
+/* buttons: same size as the QR Generator actions */
+.tool .btn{white-space:nowrap;flex:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* one row: the disclaimer link left, the delete button right */
+.actions.between{flex-wrap:nowrap;justify-content:space-between;width:100%;gap:12px}
+/* the file input stays off-screen; the button triggers it, so no native file UI shows */
+.sr-input{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+
+/* checkbox rows */
+.check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px;color:var(--soft)}
+.check input{flex:none;width:18px;height:18px;margin-top:2px}
+.check.small{margin-top:10px;font-size:13px}
+
+/* saved messages, below a hairline (matches the other dividers) */
+.saved{display:flex;flex-direction:column;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.list{display:flex;flex-direction:column;gap:10px;list-style:none}
+.item{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:16px}
+/* name left, status right, on one line */
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item-head strong{min-width:0;font:700 14px/1.3 var(--font-brand);color:var(--ink);word-break:break-word}
+/* approve checkbox left, actions right, on one line */
+.item-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.acts{display:flex;justify-content:flex-end;gap:6px}
+.empty{font-size:12px;color:var(--muted)}
+.faq a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* WhatsApp-style preview (brand colours on purpose) */
+.wa-chat{--wa-bg:#0b141a;--wa-out:#005c4b;--wa-ink:#e9edef;--wa-time:#8fb8b0;margin-top:8px;padding:12px 10px;border-radius:12px;background:var(--wa-bg)}
+html.light .wa-chat{--wa-bg:#efeae2;--wa-out:#d9fdd3;--wa-ink:#111b21;--wa-time:#667781}
+.wa-bubble{position:relative;max-width:min(92%,440px);margin-left:auto;margin-right:8px;padding:6px 9px 5px;border-radius:9px 0 9px 9px;
+  background:var(--wa-out);color:var(--wa-ink);font:13.5px/1.4 var(--font-body)}
+.wa-bubble::after{content:"";position:absolute;top:0;right:-7px;border:7px solid transparent;border-top-color:var(--wa-out);border-left-color:var(--wa-out)}
+.wa-text{white-space:normal;word-break:break-word;overflow-wrap:anywhere;color:inherit;font-size:inherit}
+.wa-text code{font:.9em ui-monospace,Menlo,Consolas,monospace;color:inherit}
+.wa-time{display:block;margin-top:2px;text-align:right;font-size:10.5px;color:var(--wa-time)}
+.item .wa-chat{margin:10px 0 0}
+
+/* result */
+.out{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.link{display:block;padding:11px 14px;border:1px solid var(--glass-edge);border-radius:14px;background:var(--field);
+  font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--ink)}
+
+/* disclaimer gate */
+.disclaimer{max-height:280px;overflow:auto;padding:14px 16px;border:1px solid var(--line);border-radius:16px}
+.disclaimer p,.disclaimer li{font-size:14px}
+.disclaimer ul{margin:8px 0 0;padding-left:20px}
+.disclaimer li{margin:6px 0}
+
+@media(max-width:720px){
+  .app,.gate{gap:22px}
+  .grid2{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 auto}
+  .actions.between{flex-wrap:wrap}
 }
-@media (prefers-color-scheme: light) {
-  :root { --bg: #f4f4f5; --panel: #ffffff; --ink: #0b0b0d; --muted: #6b6b73; --line: #d9d9de; --danger: #c62828; }
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
-body { min-height: 100vh; }
-.wrap { max-width: 520px; margin: 0 auto; padding: 48px 20px 64px; }
-.top h1 { font-family: var(--font-head); font-weight: 700; font-size: 1.7rem; margin: 0 0 6px; }
-.sub { color: var(--muted); margin: 0 0 24px; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 16px; }
-label { display: block; font-weight: 600; font-size: 0.9rem; margin: 12px 0 6px; }
-label:first-child { margin-top: 0; }
-input, textarea {
-  width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
-  background: var(--bg); color: var(--ink); font: inherit; resize: vertical;
-}
-input:focus, textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
-.counter { color: var(--muted); font-size: 0.8rem; text-align: right; margin: 6px 0 0; }
-.error { color: var(--danger); font-size: 0.9rem; margin: 10px 0 0; }
-.muted { color: var(--muted); font-weight: 400; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 18px; border-radius: 999px; border: 1px solid var(--ink); background: transparent;
-  color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-.btn:hover { transform: translateY(-2px); }
-.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.btn.primary { background: var(--ink); color: var(--bg); }
-.btn[type='submit'] { width: 100%; margin-top: 16px; }
-.row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-.row .btn { flex: 1; }
-.link-out { font-size: 0.9rem; }
-.foot { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 32px; }
-.foot a { color: var(--ink); }
-[hidden] { display: none !important; }
